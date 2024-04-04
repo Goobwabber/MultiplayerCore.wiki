@@ -54,7 +54,7 @@ MultiplayerCore understands various custom fields that may be included in the st
 
 | JSON Field | Type | MpCore version | Description |
 | ---------- | ---- | -------------- | ----------- |
-| `required_mods` | RequiredMod[] | 1.1.0+ | 🔧  Handled by MultiplayerCore. If defined, and if a mod with a bad version is found, the multiplayer status check fails and **MUR-5** is returned. Missing mods are currently ignored. |
+| `required_mods` | RequiredMod[] | 1.1.0+ | 🔧  Handled by MultiplayerCore. If defined, and if a mod with a bad version is found, the multiplayer status check fails and **MUR-5** is returned. |
 | `maximum_app_version` | string | 1.2.0+ | 🔧 Handled by MultiplayerCore. If defined, and if the current game version exceeds this version, the multiplayer status check fails and **MUR-6** is returned. |
 | `use_ssl` | bool | 1.5.0+ | ℹ️ Information only. Indicates whether dedicated server connections should use SSL/TLS. Currently, most modded multiplayer servers do not use encryption. | 
 | `name` | string | 1.5.0+ | ℹ️ Information only. Master server display name. | 
