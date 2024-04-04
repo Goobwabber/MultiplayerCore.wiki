@@ -48,3 +48,32 @@ The base game performs the following status checks:
 - If the `status` field is set to 2 (Offline), the multiplayer status check will fail with **MUR-3** (ServerOffline).
 - If `minimum_app_version` is provided, and the game version is lower than its value, the multiplayer status check will fail with **MUR-2** (UpdateRequired).
 - If the `status` field is set to 1 (MaintenanceUpcoming), and both `maintenance_start_time` and `maintenance_end_time` are set, and the curent time falls within the maintenance window, the multiplayer status check will fail with **MUR-4** (MaintenanceMode).
+
+## Extended Status Fields
+MultiplayerCore understands various custom fields that may be included in the status response. These fields are all optional, and default to null / false / empty.
+
+| JSON Field | Type | MpCore version | Description |
+| ---------- | ---- | -------------- | ----------- |
+| `required_mods` | RequiredMod[] | 1.1.0+ | Handled by MultiplayerCore. If defined, and if a mod with a bad version is found, the multiplayer status check fails and **MUR-5** is returned. Missing mods are currently ignored. |
+| `maximum_app_version` | string | 1.2.0+ | Handled by MultiplayerCore. If defined, and if the current game version exceeds this version, the multiplayer status check fails and **MUR-6** is returned. |
+| `use_ssl` | bool | 1.5.0+ | Not handled by MultiplayerCore. Indicates whether dedicated server connections should use SSL/TLS. Currently, most modded multiplayer servers do not use encryption. | 
+
+### RequiredMod
+
+| JSON Field | Type | Description |
+| ---------- | ---- | ----------- |
+| `id` | string | BSIPA Mod ID |
+| `version` | string | Minimum version of the mod required |
+| `required` | bool | Indicates whether the mod is required or not |
+
+## Multiplayer Unavailable Reasons (MURs)
+A combined overview of all MUR error codes that currently exist:
+
+| MUR | Source | Name | Error message |
+| --- | ------ | ---- | ------------- |
+| MUR-1 | Base game | NetworkUnreachable | Multiplayer Unavailable - Check your internet connection and try again |
+| MUR-2 | Base game | UpdateRequired | Multiplayer Unavailable - Beat Saber update is required |
+| MUR-3 | Base game | ServerOffline | Multiplayer Unavailable - Server is offline |
+| MUR-4 | Base game | MaintenanceMode| Multiplayer Unavailable - Maintenance ends at {0} |
+| MUR-5 | MultiplayerCore | *(requiredMods check)* | *(None)* |
+| MUR-6 | MultiplayerCore  | *(maximumAppVersion check)* | *(None)* |
