@@ -54,17 +54,24 @@ MultiplayerCore understands various custom fields that may be included in the st
 
 | JSON Field | Type | MpCore version | Description |
 | ---------- | ---- | -------------- | ----------- |
-| `required_mods` | RequiredMod[] | 1.1.0+ | Handled by MultiplayerCore. If defined, and if a mod with a bad version is found, the multiplayer status check fails and **MUR-5** is returned. Missing mods are currently ignored. |
-| `maximum_app_version` | string | 1.2.0+ | Handled by MultiplayerCore. If defined, and if the current game version exceeds this version, the multiplayer status check fails and **MUR-6** is returned. |
-| `use_ssl` | bool | 1.5.0+ | Not handled by MultiplayerCore. Indicates whether dedicated server connections should use SSL/TLS. Currently, most modded multiplayer servers do not use encryption. | 
+| `required_mods` | RequiredMod[] | 1.1.0+ | 🔧  Handled by MultiplayerCore. If defined, and if a mod with a bad version is found, the multiplayer status check fails and **MUR-5** is returned. Missing mods are currently ignored. |
+| `maximum_app_version` | string | 1.2.0+ | 🔧 Handled by MultiplayerCore. If defined, and if the current game version exceeds this version, the multiplayer status check fails and **MUR-6** is returned. |
+| `use_ssl` | bool | 1.5.0+ | ℹ️ Information only. Indicates whether dedicated server connections should use SSL/TLS. Currently, most modded multiplayer servers do not use encryption. | 
+| `name` | string | 1.5.0+ | ℹ️ Information only. Master server display name. | 
+| `description` | string | 1.5.0+ | ℹ️ Information only. Master server display description. | 
+| `image_url` | string | 1.5.0+ | ℹ️ Information only. Master server display image URL. | 
+| `max_players` | int | 1.5.0+ | ℹ️ Information only. Maximum player count when creating new lobbies. | 
+| `supports_pp_modifiers` | bool | 1.5.0+ | ℹ️ Information only. Server capability: per-player modifiers. | 
+| `supports_pp_difficulties` | bool | 1.5.0+ | ℹ️ Information only. Server capability: per-player difficulties. | 
+| `supports_pp_maps` | bool | 1.5.0+ | ℹ️ Information only. Server capability: per-player level selection. | 
 
 ### RequiredMod
 
 | JSON Field | Type | Description |
 | ---------- | ---- | ----------- |
 | `id` | string | BSIPA Mod ID |
-| `version` | string | Minimum version of the mod required |
-| `required` | bool | Indicates whether the mod is required or not |
+| `version` | string | Minimum version of the mod required, if installed |
+| `required` | bool | Indicates whether the mod must be installed |
 
 ## Multiplayer Unavailable Reasons (MURs)
 A combined overview of all MUR error codes that currently exist:
