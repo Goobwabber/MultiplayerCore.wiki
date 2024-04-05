@@ -45,6 +45,7 @@ The server status endpoint provides a JSON response:
 The base game performs the following status checks:
 
 - If the status request fails or no (valid) response is returned, the multiplayer status check will fail with **MUR-1** (NetworkUnreachable).
+ - MultiplayerCore disables this check; an empty response is considered valid.
 - If the `status` field is set to 2 (Offline), the multiplayer status check will fail with **MUR-3** (ServerOffline).
 - If `minimum_app_version` is provided, and the game version is lower than its value, the multiplayer status check will fail with **MUR-2** (UpdateRequired).
 - If the `status` field is set to 1 (MaintenanceUpcoming), and both `maintenance_start_time` and `maintenance_end_time` are set, and the curent time falls within the maintenance window, the multiplayer status check will fail with **MUR-4** (MaintenanceMode).
