@@ -79,9 +79,9 @@ A combined overview of all MUR error codes that currently exist:
 
 | MUR | Source | Name | Error message |
 | --- | ------ | ---- | ------------- |
-| MUR-1 | Base game | NetworkUnreachable | Multiplayer Unavailable - Check your internet connection and try again |
-| MUR-2 | Base game | UpdateRequired | Multiplayer Unavailable - Beat Saber update is required |
-| MUR-3 | Base game | ServerOffline | Multiplayer Unavailable - Server is offline |
-| MUR-4 | Base game | MaintenanceMode| Multiplayer Unavailable - Maintenance ends at {0} |
-| MUR-5 | MultiplayerCore | *(requiredMods check)* | Multiplayer Unavailable - Mod {0} is missing or out of date.<br>Please update to version {1} or newer. |
-| MUR-6 | MultiplayerCore  | *(maximumAppVersion check)* | Multiplayer Unavailable - Beat Saber version is too new<br>Maximum version: {0}<br>Current version: {1} |
+| MUR-1 | Base game | NetworkUnreachable | Multiplayer Unavailable<br>Check your internet connection and try again |
+| MUR-2 | Base game | UpdateRequired | Multiplayer Unavailable<br>Beat Saber update is required |
+| MUR-3 | Base game | ServerOffline | Multiplayer Unavailable<br>Server is offline |
+| MUR-4 | Base game | MaintenanceMode| Multiplayer Unavailable<br>Maintenance ends at {0} |
+| MUR-5 | MultiplayerCore | *(requiredMods check)* | Multiplayer Unavailable<br>Mod {0} is missing or out of date.<br>Please update to version {1} or newer. |
+| MUR-6 | MultiplayerCore  | *(maximumAppVersion check)* | Multiplayer Unavailable<br>Beat Saber version is too new<br>Maximum version: {0}<br>Current version: {1} |
